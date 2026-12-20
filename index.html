@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Next Door — агентство недвижимости нового поколения. Hi-tech дома, квартиры и резиденции с умной инженерией в Москве, Петербурге и Сочи.">
+  <meta name="theme-color" content="#0f1517">
+  <title>Next Door — недвижимость с архитектурой будущего</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1517'/%3E%3Cpath d='M14 50V27L32 13l18 14v23H39V35H25v15H14Z' fill='none' stroke='%23c8ff2e' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='46' y='44' width='9' height='9' fill='%2339d5f2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.loader { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__row">
+      <span class="loader__brand">NEXT DOOR</span>
+      <span class="loader__status">INITIALIZING SPACE</span>
+    </div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <div class="progress" id="progressBar" aria-hidden="true"></div>
+  <div class="blueprint-grid" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Next Door — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V9.5L12 4l7 5.5V19M9 19v-5h6v5M5 12.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
+        </span>
+        <span class="brand__name">NEXT<em>DOOR</em></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#services" class="nav__link"><span>01</span>Услуги</a>
+        <a href="#catalog" class="nav__link"><span>02</span>Каталог</a>
+        <a href="#calculator" class="nav__link"><span>03</span>Калькулятор</a>
+        <a href="#cases" class="nav__link"><span>04</span>Кейсы</a>
+        <a href="#faq" class="nav__link"><span>05</span>Вопросы</a>
+      </nav>
+
+      <div class="header__right">
+        <button class="icon-btn" id="favOpen" type="button" aria-label="Показать избранные объекты">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 7 3.7C19 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="icon-btn__badge" id="favCount">0</span>
+        </button>
+        <button class="btn btn--ink btn--sm header__cta" type="button" data-modal-open="callback">
+          <i class="btn__dot"></i>Подобрать объект
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav__links" aria-label="Мобильная навигация">
+      <a href="#services"><span>01</span>Услуги</a>
+      <a href="#catalog"><span>02</span>Каталог</a>
+      <a href="#calculator"><span>03</span>Калькулятор</a>
+      <a href="#quiz"><span>04</span>Подбор за 3 шага</a>
+      <a href="#cases"><span>05</span>Кейсы</a>
+      <a href="#faq"><span>06</span>Вопросы</a>
+      <a href="#contact"><span>07</span>Контакты</a>
+    </nav>
+    <div class="mobile-nav__foot">
+      <div>
+        <a href="tel:+74951234567" class="mobile-nav__phone">+7 (495) 123-45-67</a>
+        <p>Москва · Санкт-Петербург · Сочи</p>
+      </div>
+      <button class="btn btn--lime" type="button" data-modal-open="callback">Обсудить задачу</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="tag" data-reveal><i></i>NEXT DOOR // АГЕНТСТВО НЕДВИЖИМОСТИ 2.0</span>
+          <h1 class="hero__title" data-reveal data-delay="1">
+            Дом, который <span class="mark">думает</span> о вас
+          </h1>
+          <p class="hero__lead" data-reveal data-delay="2">
+            Подбираем квартиры, пентхаусы и загородные резиденции с инженерией умного дома.
+            Проверяем каждый узел — от юридической чистоты до климат-контроля, энергобаланса и акустики.
+          </p>
+          <div class="hero__actions" data-reveal data-delay="3">
+            <a href="#catalog" class="btn btn--ink">Смотреть объекты
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </a>
+            <a href="#quiz" class="btn btn--outline">Подбор за 3 шага</a>
+          </div>
+
+          <form class="search-box" id="quickSearch" data-reveal data-delay="4">
+            <div class="search-box__tabs" role="group" aria-label="Тип сделки">
+              <button type="button" class="search-tab is-active" data-quick-deal="buy">Купить</button>
+              <button type="button" class="search-tab" data-quick-deal="rent">Снять</button>
+              <button type="button" class="search-tab" data-quick-deal="new">Новостройки</button>
+            </div>
+            <div class="search-box__row">
+              <label class="search-field">
+                <span>Локация</span>
+                <select id="quickCity">
+                  <option value="all">Все города</option>
+                  <option value="Москва">Москва</option>
+                  <option value="Санкт-Петербург">Санкт-Петербург</option>
+                  <option value="Сочи">Сочи</option>
+                  <option value="Подмосковье">Подмосковье</option>
+                </select>
+              </label>
+              <label class="search-field">
+                <span>Спальни</span>
+                <select id="quickRooms">
+                  <option value="all">Любое количество</option>
+                  <option value="1">1 спальня</option>
+                  <option value="2">2 спальни</option>
+                  <option value="3">3 и больше</option>
+                </select>
+              </label>
+              <button class="btn btn--lime search-box__submit" type="submit">Найти
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="hero__stage" data-reveal data-delay="2">
+          <div class="hero-frame">
+            <div class="hero-frame__top">
+              <span>RESIDENCE // AERO-04</span>
+              <span class="hero-frame__live"><i></i>LIVE</span>
+            </div>
+            <div class="hero-art">
+              <span class="hud hud--tl">SMART HOME · ONLINE</span>
+              <span class="hud hud--tr">55.75° N · 37.62° E</span>
+              <svg viewBox="0 0 560 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#cfe9ef"/>
+                    <stop offset="1" stop-color="#eef1ea"/>
+                  </linearGradient>
+                  <linearGradient id="heroGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#9fe6f2"/>
+                    <stop offset="1" stop-color="#4bb9d2"/>
+                  </linearGradient>
+                  <pattern id="heroGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M28 0H0V28" fill="none" stroke="#0f1517" stroke-opacity=".12" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="560" height="480" fill="url(#heroSky)"/>
+                <rect width="560" height="480" fill="url(#heroGrid)"/>
+                <circle cx="436" cy="96" r="54" fill="#c8ff2e" stroke="#0f1517" stroke-width="4"/>
+                <path d="M0 330 120 286l96 24 120-38 124 42 100-18v184H0Z" fill="#c5dbd0"/>
+                <rect x="0" y="404" width="560" height="76" fill="#dde3dc"/>
+                <path d="M0 404h560" stroke="#0f1517" stroke-width="3"/>
+
+                <rect x="60" y="300" width="104" height="106" fill="#f7f8f5" stroke="#0f1517" stroke-width="4"/>
+                <path d="M60 334h104M60 368h104M86 300v106M138 300v106" stroke="#0f1517" stroke-width="2.5" opacity=".55"/>
+
+                <rect x="152" y="206" width="294" height="200" fill="#f7f8f5" stroke="#0f1517" stroke-width="4"/>
+                <rect x="198" y="146" width="220" height="60" fill="#eef1ec" stroke="#0f1517" stroke-width="4"/>
+                <rect x="178" y="136" width="260" height="12" fill="#0f1517"/>
+                <rect x="214" y="158" width="176" height="36" fill="url(#heroGlass)" stroke="#0f1517" stroke-width="3.5"/>
+                <path d="M258 158v36M302 158v36M346 158v36" stroke="#0f1517" stroke-width="2.5"/>
+                <path d="M222 166l28 20M310 164l24 18" stroke="#f7f8f5" stroke-width="3" opacity=".7"/>
+
+                <path d="M414 136 448 96h64l-34 40Z" fill="#0f1517"/>
+                <path d="M438 126h52M446 112h52M424 136l26-30M456 136l26-30" stroke="#39d5f2" stroke-width="2"/>
+
+                <rect x="172" y="212" width="254" height="7" fill="#c8ff2e"/>
+                <rect x="176" y="242" width="132" height="140" fill="url(#heroGlass)" stroke="#0f1517" stroke-width="4"/>
+                <path d="M220 242v140M264 242v140M176 292h132M176 336h132" stroke="#0f1517" stroke-width="2.5"/>
+                <path d="M188 254l42 30M274 248l26 20" stroke="#f7f8f5" stroke-width="3" opacity=".65"/>
+
+                <rect x="326" y="242" width="112" height="164" fill="#f7f8f5" stroke="#0f1517" stroke-width="4"/>
+                <rect x="352" y="286" width="56" height="120" fill="#0f1517"/>
+                <rect x="360" y="300" width="40" height="58" fill="url(#heroGlass)" opacity=".85"/>
+                <circle cx="398" cy="352" r="4" fill="#c8ff2e"/>
+                <rect x="304" y="242" width="24" height="164" fill="#eef1ec" stroke="#0f1517" stroke-width="3"/>
+
+                <rect x="124" y="404" width="360" height="10" fill="#0f1517"/>
+                <rect x="104" y="414" width="400" height="10" fill="#f7f8f5" stroke="#0f1517" stroke-width="3"/>
+
+                <rect x="366" y="424" width="160" height="36" fill="#52c7de" stroke="#0f1517" stroke-width="4"/>
+                <path d="M382 434h44M410 444h54M458 438h46" stroke="#f7f8f5" stroke-width="3" opacity=".8"/>
+
+                <rect x="46" y="354" width="42" height="50" fill="#c8ff2e" stroke="#0f1517" stroke-width="4"/>
+                <path d="M67 356v-34" stroke="#0f1517" stroke-width="4"/>
+                <path d="M67 338c-16-12-26-26-26-40 18 4 28 18 26 40Zm0-8c15-10 25-24 25-38-17 3-27 16-25 38Z" fill="#7fc9a0" stroke="#0f1517" stroke-width="3"/>
+
+                <path d="M150 452h300" stroke="#0f1517" stroke-width="2" stroke-dasharray="6 6"/>
+                <path d="M150 446v12M450 446v12" stroke="#0f1517" stroke-width="2"/>
+                <text x="276" y="470" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0f1517">12.0 M</text>
+              </svg>
+              <span class="hud hud--br">ENERGY +4.2 kW</span>
+            </div>
+            <div class="hero-frame__bottom">
+              <div>
+                <strong>Резиденция «AERO»</strong>
+                <span>Новая Рига · 320 м² · участок 24 сотки</span>
+              </div>
+              <span class="hero-frame__price">165 000 000 ₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats" data-reveal>
+        <div class="stat">
+          <span class="stat__num"><span data-count="12">0</span></span>
+          <span class="stat__label">лет проектируем<br>сделки на рынке</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="2400">0</span><i>+</i></span>
+          <span class="stat__label">сделок закрыто<br>в 6 регионах</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="96">0</span><i>%</i></span>
+          <span class="stat__label">клиентов возвращаются<br>по рекомендации</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="38">0</span><i> млрд ₽</i></span>
+          <span class="stat__label">портфель объектов<br>в работе агентства</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack">
+        <span>Smart Home</span><b>//</b>
+        <span>Панорамное остекление</span><b>//</b>
+        <span>Геотермальный контур</span><b>//</b>
+        <span>Солнечные панели</span><b>//</b>
+        <span>Климат-контроль</span><b>//</b>
+        <span>Зарядка EV</span><b>//</b>
+        <span>Акустический комфорт</span><b>//</b>
+      </div>
+    </div>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal><i></i>SERVICES // 05 МОДУЛЕЙ</span>
+            <h2 class="section-title" data-reveal data-delay="1">Полный цикл <span class="mark">инженерии сделки</span></h2>
+          </div>
+          <p class="section-desc" data-reveal data-delay="2">
+            Один эксперт, один договор и одна точка ответственности. Ведём проект от брифинга до передачи ключей и настройки умного дома.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="module module--wide module--paper" data-reveal>
+            <span class="module__code">SYS.01</span>
+            <div class="module__body">
+              <h3>Подбор и покупка</h3>
+              <p>Собираем подборку из открытых и закрытых лотов, проверяем юридическую историю, инженерию и перепланировки. Показываем только то, что проходит наш чек-лист из 48 пунктов.</p>
+              <div class="module__tags">
+                <span>Закрытая база</span>
+                <span>Проверка 48 пунктов</span>
+                <span>Торг в вашу пользу</span>
+              </div>
+            </div>
+            <div class="module__schematic" aria-hidden="true">
+              <svg viewBox="0 0 220 150" fill="none">
+                <path d="M10 140h200M20 140V60h70v80M90 140V30h86v110M176 140V80h34v60" stroke="currentColor" stroke-width="2"/>
+                <path d="M36 76h34M36 96h34M36 116h34M108 48h50M108 70h50M108 92h26M108 114h50M188 96h10M188 114h10" stroke="currentColor" stroke-width="2" opacity=".55"/>
+                <circle cx="180" cy="32" r="14" stroke="currentColor" stroke-width="2"/>
+                <path d="M180 24v10m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="module module--lime" data-reveal data-delay="1">
+            <span class="module__code">SYS.02</span>
+            <h3>Продажа объекта</h3>
+            <p>Готовим аналитику, упаковку, съёмку и кампанию под целевого покупателя.</p>
+            <div class="module__stat">
+              <strong>34 дня</strong>
+              <span>средний срок до сделки</span>
+            </div>
+          </article>
+
+          <article class="module module--dark" data-reveal data-delay="1">
+            <span class="module__code">SYS.03</span>
+            <h3>Ипотека и рассрочка</h3>
+            <p>Одобрение в 9 банках без лишних запросов в кредитную историю.</p>
+            <div class="module__stat">
+              <strong>от 6%</strong>
+              <span>ставка по семейной программе</span>
+            </div>
+          </article>
+
+          <article class="module module--cyan" data-reveal data-delay="2">
+            <span class="module__code">SYS.04</span>
+            <h3>Умный дом и управление</h3>
+            <p>Интегрируем сценарии света, климата и безопасности. Берём аренду и сервис на себя.</p>
+            <div class="module__stat">
+              <strong>24/7</strong>
+              <span>мониторинг объекта и арендаторов</span>
+            </div>
+          </article>
+
+          <article class="module module--paper module--accent" data-reveal data-delay="3">
+            <span class="module__code">SYS.05</span>
+            <h3>Инвестиции в новостройки</h3>
+            <p>Считаем доходность и ликвидность до старта продаж, фиксируем цену на котловане и сопровождаем до выхода в аренду.</p>
+            <div class="module__stat module__stat--dark">
+              <strong>+27%</strong>
+              <span>средняя маржа за 18 месяцев</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal><i></i>CATALOG // NEXT DOOR SELECTION</span>
+            <h2 class="section-title" data-reveal data-delay="1">Объекты, <span class="mark">проверенные инженерией</span></h2>
+          </div>
+          <p class="section-desc" data-reveal data-delay="2">
+            Каждый лот прошёл первичную юридическую и техническую проверку. Нажмите на карточку, чтобы открыть спецификацию и записаться на просмотр.
+          </p>
+        </div>
+
+        <div class="toolbar" data-reveal>
+          <div class="segmented" role="group" aria-label="Тип сделки">
+            <button class="seg is-active" type="button" data-deal="all">Все</button>
+            <button class="seg" type="button" data-deal="buy">Покупка</button>
+            <button class="seg" type="button" data-deal="rent">Аренда</button>
+            <button class="seg" type="button" data-deal="new">Новостройки</button>
+          </div>
+          <div class="toolbar__filters">
+            <label class="select-wrap">
+              <span class="sr-only">Город</span>
+              <select id="cityFilter">
+                <option value="all">Все города</option>
+                <option value="Москва">Москва</option>
+                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                <option value="Сочи">Сочи</option>
+                <option value="Подмосковье">Подмосковье</option>
+              </select>
+            </label>
+            <div class="segmented segmented--rooms" role="group" aria-label="Количество спален">
+              <button class="seg is-active" type="button" data-rooms="all">Любые</button>
+              <button class="seg" type="button" data-rooms="1">1</button>
+              <button class="seg" type="button" data-rooms="2">2</button>
+              <button class="seg" type="button" data-rooms="3">3+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog__meta">
+          <span class="catalog__count" id="catalogCount">Загружаем объекты...</span>
+          <button class="only-fav" type="button" id="onlyFavToggle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 7 3.7C19 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Только избранное
+          </button>
+        </div>
+
+        <div class="properties" id="properties" aria-live="polite"></div>
+
+        <div class="catalog__empty" id="catalogEmpty" hidden>
+          <span class="mono-label">NO MATCH // 0 ОБЪЕКТОВ</span>
+          <p>По выбранным фильтрам пока ничего нет. Расширьте параметры или поручите подбор эксперту.</p>
+          <button class="btn btn--ink btn--sm" type="button" data-modal-open="callback">Поручить подбор</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calc-sec" id="calculator">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <span class="tag tag--dark" data-reveal><i></i>FINANCE // MORTGAGE ENGINE</span>
+            <h2 class="section-title" data-reveal data-delay="1">Ипотека <span class="mark">без сюрпризов</span></h2>
+          </div>
+          <p class="section-desc" data-reveal data-delay="2">
+            Двигайте параметры — платёж, переплата и нужный доход пересчитываются мгновенно. Точную ставку зафиксируем после одобрения банка.
+          </p>
+        </div>
+
+        <div class="calc-grid" data-reveal>
+          <div class="calc-panel">
+            <div class="calc-row">
+              <div class="calc-row__head">
+                <span>Стоимость объекта</span>
+                <output id="priceOut">24 000 000 ₽</output>
+              </div>
+              <input class="range" type="range" id="priceRange" min="3000000" max="200000000" step="500000" value="24000000" aria-label="Стоимость объекта">
+              <div class="range__scale"><span>3 млн ₽</span><span>200 млн ₽</span></div>
+            </div>
+
+            <div class="calc-row">
+              <div class="calc-row__head">
+                <span>Первоначальный взнос</span>
+                <output id="downOut">20% · 4 800 000 ₽</output>
+              </div>
+              <input class="range" type="range" id="downRange" min="10" max="70" step="5" value="20" aria-label="Первоначальный взнос в процентах">
+              <div class="range__scale"><span>10%</span><span>70%</span></div>
+            </div>
+
+            <div class="calc-row">
+              <div class="calc-row__head">
+                <span>Срок кредита</span>
+                <output id="termOut">20 лет</output>
+              </div>
+              <input class="range" type="range" id="termRange" min="3" max="30" step="1" value="20" aria-label="Срок кредита в годах">
+              <div class="range__scale"><span>3 года</span><span>30 лет</span></div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row__title">Программа ипотеки</span>
+              <div class="programs" role="group" aria-label="Программа ипотеки">
+                <button class="program is-active" type="button" data-rate="6">Семейная · 6%</button>
+                <button class="program" type="button" data-rate="8">Льготная · 8%</button>
+                <button class="program" type="button" data-rate="16.5">Базовая · 16,5%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <span class="mono-label">ЕЖЕМЕСЯЧНЫЙ ПЛАТЁЖ</span>
+            <p class="calc-result__monthly" id="monthlyOut">0 ₽</p>
+            <p class="calc-result__note" id="rateNote">Ставка 6% годовых · срок 20 лет</p>
+
+            <div class="calc-bar">
+              <span class="calc-bar__loan" id="barLoan"></span>
+              <span class="calc-bar__interest" id="barInterest"></span>
+            </div>
+            <div class="calc-legend">
+              <div>
+                <span><i class="dot dot--ink"></i>Тело кредита</span>
+                <strong id="loanOut">0 ₽</strong>
+              </div>
+              <div>
+                <span><i class="dot dot--deep"></i>Проценты банку</span>
+                <strong id="interestOut">0 ₽</strong>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <div>
+                <span>Нужный доход в месяц</span>
+                <strong id="incomeOut">0 ₽</strong>
+              </div>
+              <div>
+                <span>Первый взнос</span>
+                <strong id="downSumOut">0 ₽</strong>
+              </div>
+            </div>
+
+            <button class="btn btn--ink btn--full" type="button" id="calcApply">Зафиксировать ставку</button>
+            <p class="calc-result__disclaimer">Расчёт предварительный. Итоговые условия зависят от банка и профиля заёмщика.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-sec" id="quiz">
+      <div class="container quiz-box">
+        <div class="quiz-intro" data-reveal>
+          <span class="tag tag--ink"><i></i>SELECT // ПЕРСОНАЛЬНЫЙ ПОДБОР</span>
+          <h2 class="section-title">Не знаете, <span class="mark mark--paper">с чего начать?</span></h2>
+          <p>Ответьте на три вопроса — соберём подборку из 3–5 объектов под ваш сценарий жизни и пришлём в течение 30 минут.</p>
+          <ul class="quiz-hints">
+            <li>Без навязчивых звонков и давления</li>
+            <li>Только проверенные лоты с честными минусами</li>
+            <li>Бесплатно и ни к чему не обязывает</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" data-reveal data-delay="1">
+          <div class="quiz-panel__top">
+            <span id="quizStepLabel">Шаг 1 из 3</span>
+            <span class="quiz-dots" id="quizDots"><i class="is-active"></i><i></i><i></i></span>
+          </div>
+
+          <div class="quiz-step is-active" data-step="0">
+            <h3>Какая у вас цель?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-quiz="goal" data-value="buy">
+                <strong>Купить для себя</strong>
+                <span>Квартира, дом или пентхаус под жизнь</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="goal" data-value="invest">
+                <strong>Инвестировать</strong>
+                <span>Объект с потенциалом роста и аренды</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="goal" data-value="rent">
+                <strong>Снять жильё</strong>
+                <span>Аренда на длительный срок</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-step" data-step="1">
+            <h3>Какой бюджет комфортен?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-quiz="budget" data-value="low">
+                <strong>До 15 млн ₽</strong>
+                <span>Студии и квартиры в новостройках</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="budget" data-value="mid">
+                <strong>15–45 млн ₽</strong>
+                <span>Просторные квартиры в центре</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="budget" data-value="high">
+                <strong>45–100 млн ₽</strong>
+                <span>Пентхаусы и видовые лоты</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="budget" data-value="top">
+                <strong>Свыше 100 млн ₽</strong>
+                <span>Загородные резиденции и виллы</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-step" data-step="2">
+            <h3>Что вам ближе по формату?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-quiz="format" data-value="apartment">
+                <strong>Квартира или апартаменты</strong>
+                <span>Городской ритм, инфраструктура</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="format" data-value="penthouse">
+                <strong>Пентхаус или видовой лот</strong>
+                <span>Терраса, свет и приватность</span>
+              </button>
+              <button type="button" class="quiz-opt" data-quiz="format" data-value="villa">
+                <strong>Дом или резиденция</strong>
+                <span>Свой участок, тишина и smart home</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-step quiz-step--result" data-step="3">
+            <span class="quiz-result__tag">ПОДБОРКА ГОТОВА</span>
+            <h3 id="quizResultTitle">Ваш формат — квартира в городе</h3>
+            <p id="quizResultText">Мы подобрали объект, который лучше всего попадает в запрос.</p>
+            <div class="quiz-match" id="quizMatch"></div>
+            <div class="quiz-result__actions">
+              <button class="btn btn--lime" type="button" id="quizOrder">Получить подборку</button>
+              <button class="btn btn--ghost-light" type="button" id="quizRestart">Пройти заново</button>
+            </div>
+          </div>
+
+          <div class="quiz-panel__bottom">
+            <button class="quiz-back" type="button" id="quizBack" hidden>← Назад</button>
+            <span class="quiz-tiny">Выберите вариант, чтобы перейти дальше</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal><i></i>PROCESS // 4 ЭТАПА</span>
+            <h2 class="section-title" data-reveal data-delay="1">От брифинга <span class="mark">до ключей</span></h2>
+          </div>
+          <p class="section-desc" data-reveal data-delay="2">
+            Прозрачный процесс с понятными сроками. На каждом этапе вы знаете, что происходит и какой результат получите.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num">01</span>
+            <h3>Брифинг</h3>
+            <p>Обсуждаем сценарий жизни, бюджет, локацию и требования к инженерии. Назначаем персонального эксперта.</p>
+            <span class="step__time">1 день</span>
+          </li>
+          <li class="step" data-reveal data-delay="1">
+            <span class="step__num">02</span>
+            <h3>Подборка</h3>
+            <p>Показываем 3–5 проверенных объектов, включая закрытые лоты вне открытых баз.</p>
+            <span class="step__time">3–7 дней</span>
+          </li>
+          <li class="step" data-reveal data-delay="2">
+            <span class="step__num">03</span>
+            <h3>Сделка</h3>
+            <p>Ведём переговоры, проверяем документы и инженерию, оформляем ипотеку и регистрацию.</p>
+            <span class="step__time">до 14 дней</span>
+          </li>
+          <li class="step" data-reveal data-delay="3">
+            <span class="step__num">04</span>
+            <h3>Ключи</h3>
+            <p>Передаём ключи, настраиваем smart home и остаёмся на связи после сделки.</p>
+            <span class="step__time">навсегда</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section cases" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal><i></i>CASES // РЕАЛЬНЫЕ СДЕЛКИ</span>
+            <h2 class="section-title" data-reveal data-delay="1">Проекты, <span class="mark">которыми гордимся</span></h2>
+          </div>
+          <p class="section-desc" data-reveal data-delay="2">
+            За каждой цифрой — реальная семья, инвестор или предприниматель. Несколько историй за последний год.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card" data-reveal>
+            <div class="case-card__top">
+              <span class="case-card__tag">ПОКУПКА · 12 ДНЕЙ</span>
+              <span class="case-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
+            </div>
+            <blockquote>«Переезжали из Казани и боялись покупать дистанционно. Next Door сняли видео каждого объекта, проверили историю квартиры и встретили нас уже с ключами».</blockquote>
+            <div class="case-card__person">
+              <span class="case-card__avatar">АМ</span>
+              <div>
+                <strong>Анна и Михаил</strong>
+                <span>Квартира 78 м² · Патриаршие</span>
+              </div>
+            </div>
+            <div class="case-card__deal">Бюджет сделки: <strong>58 000 000 ₽</strong></div>
+          </article>
+
+          <article class="case-card case-card--dark" data-reveal data-delay="1">
+            <div class="case-card__top">
+              <span class="case-card__tag">ИНВЕСТИЦИИ · +31%</span>
+              <span class="case-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
+            </div>
+            <blockquote>«Купил два лота в Сочи на этапе котлована. Эксперт посчитал доходность до выхода в аренду и помог с управляющей компанией — сейчас апартаменты приносят 9,8% годовых».</blockquote>
+            <div class="case-card__person">
+              <span class="case-card__avatar">ДК</span>
+              <div>
+                <strong>Дмитрий К.</strong>
+                <span>Апартаменты 64 м² · Сочи, Мамайка</span>
+              </div>
+            </div>
+            <div class="case-card__deal">Бюджет сделки: <strong>28 900 000 ₽</strong></div>
+          </article>
+
+          <article class="case-card case-card--cyan" data-reveal data-delay="2">
+            <div class="case-card__top">
+              <span class="case-card__tag">ПРОДАЖА · +8% К ЦЕНЕ</span>
+              <span class="case-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
+            </div>
+            <blockquote>«Продали загородную резиденцию на Новой Риге за 5 недель. Подготовили съёмку, переупаковали объявление и нашли покупателя выше стартовой цены без лишнего торга».</blockquote>
+            <div class="case-card__person">
+              <span class="case-card__avatar">ЕС</span>
+              <div>
+                <strong>Елена С.</strong>
+                <span>Резиденция 320 м² · Новая Рига</span>
+              </div>
+            </div>
+            <div class="case-card__deal">Итоговая сделка: <strong>165 000 000 ₽</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-aside">
+          <span class="tag" data-reveal><i></i>FAQ // БАЗА ЗНАНИЙ</span>
+          <h2 class="section-title" data-reveal data-delay="1">Частые вопросы <span class="mark">о сделке</span></h2>
+          <p class="section-desc" data-reveal data-delay="2">
+            Собрали то, о чём чаще всего спрашивают на первом созвоне. Не нашли ответ — напишите, ответим в течение 15 минут.
+          </p>
+          <button class="btn btn--ink" type="button" data-modal-open="callback" data-reveal data-delay="3">Задать свой вопрос</button>
+        </div>
+
+        <div class="faq-list" data-reveal data-delay="1">
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Сколько стоят услуги агентства?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>При покупке комиссия фиксируется в договоре до начала работы и зависит от бюджета объекта. При продаже работаем по результату: оплата только после закрытия сделки. Для аренды — 50% от первого месяца.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Можно ли одобрить ипотеку с неидеальной кредитной историей?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>Да, шансы есть почти всегда — вопрос в программе и размере первого взноса. Подаём заявку одновременно в 9 банков и выбираем лучшее предложение без лишних запросов в вашу кредитную историю.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Вы проверяете инженерию и умный дом?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>Обязательно. Смотрим электрику, отопление, вентиляцию, климат, акустику, солнечные панели и совместимость сценариев умного дома. По загородным объектам отдельно проверяем скважину, септик и энергобаланс.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Работаете с регионами и дистанционными сделками?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>Да. Проводим видеопоказы и виртуальные туры, оформляем документы через нотариуса или электронную регистрацию и помогаем с безопасными расчётами через аккредитив или эскроу.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Сколько времени занимает продажа объекта?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>Средний срок по нашим объектам — 34 дня с момента старта продаж. Всё зависит от локации, цены и готовности к показу. Реальный диапазон говорим сразу после оценки.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__btn" type="button" aria-expanded="false">
+              <span>Что входит в сопровождение после сделки?</span>
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-item__body">
+              <div><p>Помощь с передачей ключей и регистрацией, настройка smart home, подбор ремонтной бригады, клининг, страхование и управление арендой. Первые 6 месяцев консультации эксперта бесплатны.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-box" data-reveal>
+          <div class="contact-box__info">
+            <span class="tag tag--dark"><i></i>CONNECT // 24/7</span>
+            <h2 class="section-title">Расскажите о задаче — <span class="mark">мы спроектируем решение</span></h2>
+            <p>Оставьте контакты, и персональный эксперт свяжется в течение 15 минут в рабочее время. Пришлём подборку и ответим на вопросы без давления.</p>
+
+            <ul class="contact-list">
+              <li>
+                <span>PHONE</span>
+                <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+              </li>
+              <li>
+                <span>EMAIL</span>
+                <a href="mailto:hello@nextdoor.ru">hello@nextdoor.ru</a>
+              </li>
+              <li>
+                <span>OFFICES</span>
+                <strong>Москва · Санкт-Петербург · Сочи</strong>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form-card" id="leadForm" novalidate>
+            <div class="field">
+              <label for="leadName">Ваше имя</label>
+              <input type="text" id="leadName" name="name" placeholder="Александра" autocomplete="name">
+              <small class="field__error" data-error="leadName"></small>
+            </div>
+            <div class="field">
+              <label for="leadPhone">Телефон</label>
+              <input type="tel" id="leadPhone" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel">
+              <small class="field__error" data-error="leadPhone"></small>
+            </div>
+            <div class="field">
+              <label for="leadGoal">Что вас интересует</label>
+              <select id="leadGoal" name="goal">
+                <option value="buy">Купить недвижимость</option>
+                <option value="sell">Продать объект</option>
+                <option value="rent">Аренда или управление</option>
+                <option value="invest">Инвестиции в новостройки</option>
+                <option value="mortgage">Ипотека и одобрение</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leadComment">Коротко о запросе <span class="field__optional">необязательно</span></label>
+              <textarea id="leadComment" name="comment" rows="3" placeholder="Например: ищем дом с smart home на Новой Риге до 120 млн"></textarea>
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="leadConsent">
+              <span>Согласен на обработку персональных данных и получение ответа по заявке</span>
+            </label>
+            <small class="field__error" data-error="leadConsent"></small>
+            <button class="btn btn--lime btn--full" type="submit">Отправить заявку</button>
+            <p class="form-card__foot">Нажимая кнопку, вы не оформляете обязательств — это только первый шаг.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__slogan">Открываем двери<br>в новое измерение жизни.</p>
+        <div class="footer__cols">
+          <div>
+            <span>NAVIGATION</span>
+            <a href="#services">Услуги</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="#faq">Вопросы</a>
+          </div>
+          <div>
+            <span>CONTACTS</span>
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            <a href="mailto:hello@nextdoor.ru">hello@nextdoor.ru</a>
+            <p>Москва, Берсеневская наб., 6с3</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer__giant" aria-hidden="true">NEXT DOOR<span>®</span></div>
+      <div class="footer__bottom">
+        <p>© 2026 Next Door. Все права защищены.</p>
+        <p>Учебный демонстрационный проект. Цены и объекты вымышлены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+  </button>
+
+  <div class="modal" id="modal-property" role="dialog" aria-modal="true" aria-labelledby="propModalTitle" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+      <div id="propModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-callback" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+      <span class="tag"><i></i>FEEDBACK // 15 МИНУТ</span>
+      <h3 class="modal__title" id="callbackTitle">Обсудим вашу задачу</h3>
+      <p class="modal__text" id="callbackText">Оставьте имя и телефон — эксперт свяжется в течение 15 минут и пришлёт подходящую подборку.</p>
+      <form class="form-card form-card--modal" id="callbackForm" novalidate>
+        <div class="field">
+          <label for="cbName">Ваше имя</label>
+          <input type="text" id="cbName" name="name" placeholder="Александра">
+          <small class="field__error" data-error="cbName"></small>
+        </div>
+        <div class="field">
+          <label for="cbPhone">Телефон</label>
+          <input type="tel" id="cbPhone" name="phone" placeholder="+7 (999) 123-45-67" inputmode="tel">
+          <small class="field__error" data-error="cbPhone"></small>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="cbConsent">
+          <span>Согласен на обработку персональных данных</span>
+        </label>
+        <small class="field__error" data-error="cbConsent"></small>
+        <button class="btn btn--lime btn--full" type="submit">Жду звонка</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-success" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--center">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+      <span class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+      </span>
+      <h3 class="modal__title" id="successTitle">Заявка принята!</h3>
+      <p class="modal__text" id="successText">Спасибо! Персональный эксперт Next Door свяжется с вами в течение 15 минут в рабочее время.</p>
+      <button class="btn btn--ink btn--full" type="button" data-modal-close>Отлично</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
